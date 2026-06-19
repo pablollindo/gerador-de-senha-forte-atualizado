@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Sobre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f0f4ff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #f9fafb;
+            --bg-hover: #f5f3ff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-color: rgba(108, 99, 255, 0.08);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.08);
+            --accent: #6c63ff;
+            --accent-hover: #5a52d5;
+            --accent-light: #ede9fe;
+            --accent-gradient: linear-gradient(135deg, #6c63ff, #7c6bff, #5a52d5);
+            --glass: rgba(255, 255, 255, 0.85);
+            --gradient: linear-gradient(135deg, #6c63ff, #4a42b8);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #1e1e3a;
+            --bg-input: #2a2a4a;
+            --bg-hover: #2a2a4a;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b85;
+            --border-color: rgba(108, 99, 255, 0.15);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.15);
+            --accent-light: #2a2a4a;
+            --glass: rgba(26, 26, 46, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 8px;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+            transition: background var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo .version {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-input);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 4px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition);
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.25);
+        }
+
+        .dropdown-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform var(--transition);
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: var(--bg-secondary);
+            min-width: 260px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px 10px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-input);
+        }
+
+        .dropdown-header span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all var(--transition);
+        }
+
+        .dropdown-close:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg-hover);
+            border-left-color: var(--accent);
+        }
+
+        .dropdown-content a.active {
+            background: var(--accent-light);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        .badge-link.primary {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+            margin-bottom: 24px;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .card strong {
+            color: var(--accent);
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 48px 40px;
+            color: white;
+            margin-bottom: 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '🔐';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.08;
+        }
+
+        .hero-section .icon-big {
+            font-size: 64px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-section h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero-section .badge-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-section .badge-group .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-item {
+            background: var(--bg-input);
+            border-radius: 14px;
+            padding: 22px 18px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-item .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .feature-item h4 {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ===== TECH GRID ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .tech-item {
+            background: var(--bg-input);
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .tech-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tech-item .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tech-item .name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tech-item .desc {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 12px 0 12px 20px;
+            border-left: 3px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--accent);
+        }
+
+        .timeline-item::before {
+            content: '●';
+            position: absolute;
+            left: -24px;
+            top: 14px;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        .timeline-item .version {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .timeline-item .date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+            line-height: 1.5;
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-input);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .stat-box:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-box .number {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-box .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ===== AUTHOR ===== */
+        .author-section {
+            text-align: center;
+            padding: 28px 24px;
+            background: var(--accent-light);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .author-section .avatar {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .author-section strong {
+            color: var(--accent);
+        }
+
+        .author-section .tag-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .author-section .tag-group .tag {
+            padding: 4px 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ================================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ================================================================ */
+
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .topbar-right {
+                justify-content: center;
+            }
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+            .container {
+                padding: 16px;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .hero-section {
+                padding: 32px 24px;
+            }
+            .hero-section h1 {
+                font-size: 26px;
+            }
+            .hero-section::after {
+                font-size: 50px;
+                right: 16px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .tech-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .timeline {
+                padding-left: 20px;
+            }
+            .timeline-item::before {
+                left: -18px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-section .icon-big {
+                font-size: 44px;
+            }
+            .hero-section h1 {
+                font-size: 22px;
+            }
+            .author-section .avatar {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html" class="active">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link primary">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero-section">
+            <span class="icon-big">🚀</span>
+            <h1>PassGen · Gerador de Senhas</h1>
+            <p>
+                Uma ferramenta moderna, segura e totalmente local para criar
+                senhas fortes e proteger suas contas digitais.
+            </p>
+            <div class="badge-group">
+                <span class="badge">⚡ Versão 2.0</span>
+                <span class="badge">📅 2026</span>
+                <span class="badge">🔒 100% Offline</span>
+            </div>
+        </div>
+
+        <!-- ===== MISSÃO ===== -->
+        <div class="card">
+            <h2>🎯 Nossa Missão</h2>
+            <p>
+                O <strong>PassGen</strong> nasceu da necessidade de ter uma ferramenta
+                realmente <strong>segura</strong> e <strong>confiável</strong> para
+                gerar senhas. Em um mundo digital onde ataques cibernéticos são cada
+                vez mais sofisticados, acreditamos que todos merecem acesso a uma
+                ferramenta de qualidade para proteger suas informações.
+            </p>
+            <p>
+                Por isso, o PassGen roda <strong>inteiramente no seu navegador</strong> —
+                nenhuma senha é enviada para servidores, nenhum dado é armazenado na
+                nuvem. Sua privacidade é nossa prioridade número um.
+            </p>
+        </div>
+
+        <!-- ===== FUNCIONALIDADES ===== -->
+        <div class="card">
+            <h2>✨ Funcionalidades</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="icon">🔢</span>
+                    <h4>Comprimento Ajustável</h4>
+                    <p>De 4 a 64 caracteres, você escolhe o tamanho ideal para cada situação</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔤</span>
+                    <h4>Conjuntos de Caracteres</h4>
+                    <p>Maiúsculas, minúsculas, números e símbolos — ative o que precisar</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🚫</span>
+                    <h4>Evitar Ambíguos</h4>
+                    <p>Remove caracteres confusos como O, 0, I, l, 1 para evitar erros</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📊</span>
+                    <h4>Métricas de Força</h4>
+                    <p>Entropia, combinações possíveis e classificação da força da senha</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📜</span>
+                    <h4>Histórico Local</h4>
+                    <p>Armazena até 15 senhas no navegador para acesso rápido</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📤</span>
+                    <h4>Exportação</h4>
+                    <p>Exporte suas senhas selecionadas em PDF ou TXT com um clique</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🌓</span>
+                    <h4>Tema Escuro/Claro</h4>
+                    <p>Interface adaptável com tema claro e escuro para seu conforto</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📱</span>
+                    <h4>Design Responsivo</h4>
+                    <p>Funciona perfeitamente em desktop, tablet e dispositivos móveis</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔒</span>
+                    <h4>100% Offline</h4>
+                    <p>Nenhum dado enviado para a internet — total privacidade e segurança</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TECNOLOGIAS ===== -->
+        <div class="card">
+            <h2>🛠️ Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="icon">📄</span>
+                    <div class="name">HTML5</div>
+                    <div class="desc">Estrutura semântica e moderna</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎨</span>
+                    <div class="name">CSS3</div>
+                    <div class="desc">Design responsivo com variáveis</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">⚡</span>
+                    <div class="name">JavaScript</div>
+                    <div class="desc">Lógica e interatividade</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🔐</span>
+                    <div class="name">Crypto API</div>
+                    <div class="desc">Geração criptograficamente segura</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">💾</span>
+                    <div class="name">localStorage</div>
+                    <div class="desc">Persistência de dados local</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📱</span>
+                    <div class="name">Mobile-first</div>
+                    <div class="desc">Design adaptado para todos</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎯</span>
+                    <div class="name">Inter Font</div>
+                    <div class="desc">Tipografia limpa e profissional</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📄</span>
+                    <div class="name">jsPDF</div>
+                    <div class="desc">Exportação de PDF nativo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LINHA DO TEMPO ===== -->
+        <div class="card">
+            <h2>📅 Histórico de Versões</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="version">v2.0</span>
+                    <span class="date">— Junho 2026</span>
+                    <p>🎉 Interface totalmente reformulada, tema escuro/claro, exportação em PDF e TXT, página de exportação de chaves, sistema de seleção em massa, métricas de entropia e força</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="version">v1.5</span>
+                    <span class="date">— Maio 2026</span>
+                    <p>➕ Adicionado histórico local, opção de evitar caracteres ambíguos, melhorias na interface e correções de bugs</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="version">v1.0</span>
+                    <span class="date">— Abril 2026</span>
+                    <p>🚀 Lançamento inicial com geração de senhas, controle de comprimento e conjuntos de caracteres básicos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <div class="card">
+            <h2>📈 Números do PassGen</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number">∞</div>
+                    <div class="label">Combinações possíveis</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">64</div>
+                    <div class="label">Caracteres máximos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15</div>
+                    <div class="label">Senhas no histórico</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Privacidade garantida</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CRÉDITOS ===== -->
+        <div class="card">
+            <h2>💜 Créditos</h2>
+            <div class="author-section">
+                <span class="avatar">👨‍💻</span>
+                <p style="font-size:18px; margin:0;">
+                    Desenvolvido por <strong>Pablo Gonçalves Santos</strong>
+                </p>
+                <p style="font-size:14px; color:var(--text-secondary); margin-top:4px;">
+                    Com a poderosa ajuda do <strong>DeepSeek</strong> 🧠
+                </p>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
+                    © 2026 PassGen • Todos os direitos reservados
+                </p>
+                <div class="tag-group">
+                    <span class="tag">📄 HTML5</span>
+                    <span class="tag">🎨 CSS3</span>
+                    <span class="tag">⚡ JavaScript</span>
+                    <span class="tag">🔐 Crypto API</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== TEMA =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function getTheme() {
+            return document.documentElement.getAttribute('data-theme') || 'light';
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeLabel.textContent = theme === 'dark' ? 'Claro' : 'Escuro';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = getTheme();
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) setTheme(savedTheme);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+
+        // ===== DROPDOWN =====
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+    </script>
+
+</body>
+</html>

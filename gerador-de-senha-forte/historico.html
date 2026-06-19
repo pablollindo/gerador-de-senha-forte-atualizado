@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Histórico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f0f4ff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #f9fafb;
+            --bg-hover: #f5f3ff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-color: rgba(108, 99, 255, 0.08);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.08);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
+            --accent: #6c63ff;
+            --accent-hover: #5a52d5;
+            --accent-light: #ede9fe;
+            --accent-gradient: linear-gradient(135deg, #6c63ff, #7c6bff, #5a52d5);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --glass: rgba(255, 255, 255, 0.85);
+            --gradient: linear-gradient(135deg, #6c63ff, #4a42b8);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #1e1e3a;
+            --bg-input: #2a2a4a;
+            --bg-hover: #2a2a4a;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b85;
+            --border-color: rgba(108, 99, 255, 0.15);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.15);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --accent-light: #2a2a4a;
+            --glass: rgba(26, 26, 46, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 8px;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+            transition: background var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo .version {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-input);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 4px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition);
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.25);
+        }
+
+        .dropdown-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform var(--transition);
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: var(--bg-secondary);
+            min-width: 260px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px 10px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-input);
+        }
+
+        .dropdown-header span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all var(--transition);
+        }
+
+        .dropdown-close:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg-hover);
+            border-left-color: var(--accent);
+        }
+
+        .dropdown-content a.active {
+            background: var(--accent-light);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        .badge-link.primary {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+            margin-bottom: 24px;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 40px 36px;
+            color: white;
+            margin-bottom: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '📜';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 72px;
+            opacity: 0.12;
+        }
+
+        .hero-section .icon-big {
+            font-size: 56px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-section h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero-section .badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            font-size: 13px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== STATUS ===== */
+        .export-status {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: var(--bg-input);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .export-status .status-item {
+            text-align: center;
+        }
+
+        .export-status .status-item .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .export-status .status-item .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .export-status .status-item .num.zero {
+            color: var(--text-muted);
+        }
+
+        /* ===== HISTORY GRID ===== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .history-card {
+            background: var(--bg-input);
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+
+        .history-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.08);
+        }
+
+        .history-card.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+        }
+
+        [data-theme="dark"] .history-card.selected {
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        .history-card .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all var(--transition);
+            background: var(--bg-card);
+            font-size: 12px;
+            color: white;
+        }
+
+        .history-card.selected .checkbox-custom {
+            background: var(--accent);
+            border-color: var(--accent);
+            animation: popCheck 0.3s ease;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.7); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .history-card.selected .checkbox-custom::after {
+            content: '✓';
+        }
+
+        .history-card .pass {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+            word-break: break-all;
+            flex: 1;
+        }
+
+        .history-card .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .history-card .meta .length {
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .history-card .meta .copy-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: var(--text-muted);
+            transition: all var(--transition);
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        .history-card .meta .copy-btn:hover {
+            color: var(--accent);
+            background: var(--accent-light);
+            transform: scale(1.1);
+        }
+
+        /* ===== ACTION BAR ===== */
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--bg-input);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .action-bar .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-bar .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.1);
+        }
+
+        .action-bar .btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .action-bar .btn-danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: #fee2e2;
+        }
+
+        [data-theme="dark"] .action-bar .btn-danger:hover {
+            background: #7f1d1d;
+        }
+
+        .action-bar .btn-toggle {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-bar .btn-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .action-bar .btn-toggle:hover::before {
+            left: 100%;
+        }
+
+        .action-bar .btn-toggle:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 28px rgba(108, 99, 255, 0.35) !important;
+        }
+
+        .action-bar .btn-toggle .icon {
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .action-bar .btn-toggle .icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .action-bar .btn-pdf {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+
+        .action-bar .btn-pdf:hover {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+        }
+
+        .action-bar .btn-txt {
+            background: #1e293b;
+            border-color: #1e293b;
+            color: white;
+        }
+
+        .action-bar .btn-txt:hover {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: white;
+        }
+
+        .action-bar .btn-ver {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .action-bar .btn-ver:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            color: white;
+        }
+
+        .action-bar .separator {
+            width: 1px;
+            height: 32px;
+            background: var(--border-color);
+        }
+
+        .action-bar .select-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .action-bar .select-info .count {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 15px;
+            min-width: 20px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .action-bar .select-info .count.highlight {
+            animation: pulseCount 0.3s ease;
+        }
+
+        @keyframes pulseCount {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: var(--accent-hover); }
+            100% { transform: scale(1); }
+        }
+
+        .action-bar .select-info .label-text {
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 32px 36px;
+            max-width: 700px;
+            width: 92%;
+            max-height: 85vh;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px) scale(0.96);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-box .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-box .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-box .modal-header .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all var(--transition);
+            padding: 4px 8px;
+            border-radius: 8px;
+            line-height: 1;
+        }
+
+        .modal-box .modal-header .close-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-box .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 4px;
+        }
+
+        .modal-box .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-box .modal-body::-webkit-scrollbar-track {
+            background: var(--bg-input);
+            border-radius: 10px;
+        }
+        .modal-box .modal-body::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .modal-box .modal-body .chave-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            transition: all var(--transition);
+        }
+
+        .modal-box .modal-body .chave-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .modal-box .modal-body .chave-item .numero {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 13px;
+            min-width: 30px;
+        }
+
+        .modal-box .modal-body .chave-item .senha {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            flex: 1;
+            margin: 0 12px;
+            word-break: break-all;
+        }
+
+        .modal-box .modal-body .chave-item .copy-btn-modal {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-muted);
+            transition: all var(--transition);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .modal-box .modal-body .chave-item .copy-btn-modal:hover {
+            color: var(--accent);
+            background: var(--accent-light);
+            transform: scale(1.1);
+        }
+
+        .modal-box .modal-footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .modal-box .modal-footer .btn {
+            padding: 8px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .modal-box .modal-footer .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.2);
+        }
+
+        .modal-box .modal-footer .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+        }
+
+        .modal-box .modal-footer .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-box .modal-footer .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CONFIRMATION MODAL ===== */
+        .confirm-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .confirm-modal-overlay.show {
+            display: flex;
+        }
+
+        .confirm-modal-box {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px 36px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .confirm-modal-box .modal-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .confirm-modal-box h3 {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .confirm-modal-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .confirm-modal-box .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-modal-box .modal-actions button {
+            padding: 10px 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .confirm-modal-box .modal-actions button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .confirm-modal-box .modal-actions button.primary {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .confirm-modal-box .modal-actions button.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: white;
+        }
+
+        .confirm-modal-box .modal-actions button.danger {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .confirm-modal-box .modal-actions button.danger:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 14px 22px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast .icon {
+            font-size: 22px;
+        }
+
+        .toast .message {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ================================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ================================================================ */
+
+        @media (max-width: 1024px) {
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+            .export-status {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .topbar-right {
+                justify-content: center;
+            }
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+            .container {
+                padding: 16px;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .hero-section {
+                padding: 28px 20px;
+            }
+            .hero-section h1 {
+                font-size: 26px;
+            }
+            .hero-section::after {
+                font-size: 40px;
+                right: 16px;
+            }
+            .export-status {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .export-status .status-item .num {
+                font-size: 22px;
+            }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-bar .separator {
+                width: auto;
+                height: 1px;
+            }
+            .action-bar .select-info {
+                justify-content: center;
+            }
+            .modal-box {
+                padding: 24px 20px;
+                max-width: 96%;
+                max-height: 90vh;
+            }
+            .modal-box .modal-body .chave-item {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .modal-box .modal-body .chave-item .senha {
+                width: 100%;
+                text-align: center;
+                margin: 4px 0;
+            }
+            .modal-box .modal-footer {
+                flex-direction: column;
+            }
+            .modal-box .modal-footer .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .history-card {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+            .history-card .pass {
+                width: 100%;
+                text-align: center;
+            }
+            .history-card .meta {
+                justify-content: center;
+            }
+            .confirm-modal-box {
+                padding: 24px 20px;
+                max-width: 95%;
+            }
+            .confirm-modal-box .modal-actions {
+                flex-direction: column;
+            }
+            .confirm-modal-box .modal-actions button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .history-card .pass {
+                font-size: 12px;
+            }
+            .action-bar .btn {
+                font-size: 12px;
+                padding: 8px 14px;
+                justify-content: center;
+            }
+            .modal-box .modal-header h2 {
+                font-size: 17px;
+            }
+            .modal-box .modal-body .chave-item .senha {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html" class="active">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link primary">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero-section">
+            <span class="icon-big">📜</span>
+            <h1>Histórico de Senhas</h1>
+            <p>
+                Suas últimas 20 senhas geradas. Selecione, visualize e exporte suas chaves.
+            </p>
+            <div class="badge">
+                🔒 Nenhum dado é enviado para servidores
+            </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <h2 style="margin:0;">📋 Lista de Senhas</h2>
+                <span id="countDisplay" style="font-size:14px; color:var(--text-secondary); font-weight:600;">0 senhas</span>
+            </div>
+
+            <!-- STATUS -->
+            <div class="export-status" id="exportStatus">
+                <div class="status-item">
+                    <span class="num" id="totalSenhas">0</span>
+                    <span class="label">Total de Senhas</span>
+                </div>
+                <div class="status-item">
+                    <span class="num" id="selecionadasNum">0</span>
+                    <span class="label">Selecionadas</span>
+                </div>
+                <div class="status-item">
+                    <span class="num" id="naoSelecionadasNum">0</span>
+                    <span class="label">Não Selecionadas</span>
+                </div>
+            </div>
+
+            <div id="historyContainer">
+                <div class="empty-state" id="emptyState">
+                    <span class="icon">📭</span>
+                    <h3>Nenhuma senha no histórico</h3>
+                    <p style="color:var(--text-secondary); font-size:14px;">
+                        Gere senhas na página principal e elas aparecerão aqui.
+                    </p>
+                </div>
+                <div class="history-grid" id="historyGrid"></div>
+            </div>
+
+            <!-- ACTION BAR -->
+            <div class="action-bar">
+                <button class="btn btn-toggle" id="toggleSelectBtn">
+                    <span class="icon" id="toggleIcon">✅</span>
+                    <span id="toggleLabel">Selecionar todas</span>
+                </button>
+
+                <span class="separator"></span>
+
+                <span class="select-info" id="selectInfo">
+                    <span class="count" id="selectCount">0</span>
+                    <span class="label-text">selecionada(s)</span>
+                </span>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-danger" id="deleteSelectedBtn">🗑️ Excluir</button>
+                <button class="btn btn-danger" id="clearBtn">🧹 Limpar tudo</button>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-ver" id="verBtn">👁️ Ver todas</button>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-pdf" id="exportPdfBtn">📄 PDF</button>
+                <button class="btn btn-txt" id="exportTxtBtn">📃 TXT</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL VISUAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>👁️ Todas as Senhas</h2>
+                <button class="close-btn" id="modalCloseBtn">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCloseFooter">Fechar</button>
+                <button class="btn btn-primary" id="modalCopyAll">📋 Copiar todas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRMATION MODAL ===== -->
+    <div class="confirm-modal-overlay" id="confirmModalOverlay">
+        <div class="confirm-modal-box">
+            <div class="modal-icon" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">Confirmação</h3>
+            <p id="confirmMessage">Tem certeza que deseja continuar?</p>
+            <div class="modal-actions">
+                <button id="confirmCancelBtn">Cancelar</button>
+                <button id="confirmOkBtn" class="primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="message" id="toastMessage">Copiado!</span>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ================================================================
+        // TEMA
+        // ================================================================
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function getTheme() {
+            return document.documentElement.getAttribute('data-theme') || 'light';
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeLabel.textContent = theme === 'dark' ? 'Claro' : 'Escuro';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = getTheme();
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) setTheme(savedTheme);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+
+        // ================================================================
+        // DROPDOWN
+        // ================================================================
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+
+        // ================================================================
+        // TOAST
+        // ================================================================
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout = null;
+
+        function showToast(icon, message) {
+            toastIcon.textContent = icon;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ================================================================
+        // CONFIRMATION MODAL
+        // ================================================================
+        const confirmModalOverlay = document.getElementById('confirmModalOverlay');
+        const confirmIcon = document.getElementById('confirmIcon');
+        const confirmTitle = document.getElementById('confirmTitle');
+        const confirmMessage = document.getElementById('confirmMessage');
+        const confirmOkBtn = document.getElementById('confirmOkBtn');
+        const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+
+        let confirmResolve = null;
+
+        function showConfirmModal(icon, title, message, confirmText = 'Confirmar', confirmClass = 'primary') {
+            return new Promise((resolve) => {
+                confirmIcon.textContent = icon || '⚠️';
+                confirmTitle.textContent = title || 'Confirmação';
+                confirmMessage.textContent = message || 'Tem certeza?';
+                confirmOkBtn.textContent = confirmText;
+                confirmOkBtn.className = confirmClass;
+                confirmModalOverlay.classList.add('show');
+                confirmResolve = resolve;
+            });
+        }
+
+        confirmOkBtn.addEventListener('click', () => {
+            confirmModalOverlay.classList.remove('show');
+            if (confirmResolve) confirmResolve(true);
+        });
+
+        confirmCancelBtn.addEventListener('click', () => {
+            confirmModalOverlay.classList.remove('show');
+            if (confirmResolve) confirmResolve(false);
+        });
+
+        confirmModalOverlay.addEventListener('click', (e) => {
+            if (e.target === confirmModalOverlay) {
+                confirmModalOverlay.classList.remove('show');
+                if (confirmResolve) confirmResolve(false);
+            }
+        });
+
+        // ================================================================
+        // MODAL VISUAL
+        // ================================================================
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalBody = document.getElementById('modalBody');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const modalCloseFooter = document.getElementById('modalCloseFooter');
+
+        function openModal() {
+            const history = getSenhas();
+            if (history.length === 0) {
+                showToast('📭', 'Nenhuma senha para visualizar.');
+                return;
+            }
+
+            modalBody.innerHTML = history.map((pass, index) => `
+                <div class="chave-item">
+                    <span class="numero">#${index + 1}</span>
+                    <span class="senha">${pass}</span>
+                    <span class="length" style="font-size:10px; color:var(--text-muted); background:var(--bg-card); padding:2px 8px; border-radius:8px; font-weight:600;">${pass.length} chars</span>
+                    <button class="copy-btn-modal" onclick="event.stopPropagation(); copyPasswordModal('${pass.replace(/'/g, "\\'")}')" title="Copiar">📋</button>
+                </div>
+            `).join('');
+
+            modalOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalCloseFooter.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                closeModal();
+            }
+            if (e.key === 'Escape' && confirmModalOverlay.classList.contains('show')) {
+                confirmModalOverlay.classList.remove('show');
+                if (confirmResolve) confirmResolve(false);
+            }
+        });
+
+        function copyPasswordModal(password) {
+            navigator.clipboard.writeText(password).then(() => {
+                showToast('✅', 'Senha copiada!');
+            }).catch(() => {
+                showToast('❌', 'Erro ao copiar');
+            });
+        }
+
+        // ================================================================
+        // HISTÓRICO
+        // ================================================================
+        const historyGrid = document.getElementById('historyGrid');
+        const emptyState = document.getElementById('emptyState');
+        const countDisplay = document.getElementById('countDisplay');
+        const selectInfo = document.getElementById('selectInfo');
+        const selectCount = document.getElementById('selectCount');
+        const toggleSelectBtn = document.getElementById('toggleSelectBtn');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const toggleLabel = document.getElementById('toggleLabel');
+        const totalSenhasEl = document.getElementById('totalSenhas');
+        const selecionadasNumEl = document.getElementById('selecionadasNum');
+        const naoSelecionadasNumEl = document.getElementById('naoSelecionadasNum');
+
+        let selectedIndexes = new Set();
+
+        function getSenhas() {
+            try {
+                return JSON.parse(localStorage.getItem('passgen_history') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveSenhas(senhas) {
+            localStorage.setItem('passgen_history', JSON.stringify(senhas));
+        }
+
+        function renderHistory() {
+            const senhas = getSenhas();
+            countDisplay.textContent = `${senhas.length} senhas`;
+            selectedIndexes.clear();
+
+            if (senhas.length === 0) {
+                historyGrid.innerHTML = '';
+                emptyState.style.display = 'block';
+                updateSelectInfo();
+                updateToggleButton();
+                updateStatus();
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            historyGrid.innerHTML = senhas.map((pass, index) => `
+                <div class="history-card" data-index="${index}" onclick="toggleSelect(${index})">
+                    <div class="checkbox-custom"></div>
+                    <span class="pass">${pass}</span>
+                    <div class="meta">
+                        <span class="length">${pass.length} chars</span>
+                        <button class="copy-btn" onclick="event.stopPropagation(); copyPassword('${pass.replace(/'/g, "\\'")}')" title="Copiar">📋</button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateSelectInfo();
+            updateToggleButton();
+            updateStatus();
+        }
+
+        function toggleSelect(index) {
+            const senhas = getSenhas();
+            if (index >= senhas.length) return;
+
+            if (selectedIndexes.has(index)) {
+                selectedIndexes.delete(index);
+            } else {
+                selectedIndexes.add(index);
+            }
+            updateCardStyles();
+            updateSelectInfo();
+            updateToggleButton();
+            updateStatus();
+        }
+
+        function updateCardStyles() {
+            document.querySelectorAll('.history-card').forEach(card => {
+                const idx = parseInt(card.dataset.index);
+                card.classList.toggle('selected', selectedIndexes.has(idx));
+            });
+        }
+
+        function updateSelectInfo() {
+            const total = getSenhas().length;
+            const count = selectedIndexes.size;
+            selectCount.textContent = count;
+
+            selectCount.classList.remove('highlight');
+            void selectCount.offsetWidth;
+            selectCount.classList.add('highlight');
+
+            selectInfo.style.display = total > 0 ? 'inline-flex' : 'none';
+        }
+
+        function updateToggleButton() {
+            const total = getSenhas().length;
+            if (total === 0) {
+                toggleIcon.textContent = '⬜';
+                toggleLabel.textContent = 'Nenhuma senha';
+                toggleSelectBtn.disabled = true;
+                return;
+            }
+
+            toggleSelectBtn.disabled = false;
+
+            const allSelected = selectedIndexes.size === total;
+
+            if (allSelected) {
+                toggleIcon.textContent = '⬜';
+                toggleLabel.textContent = 'Desmarcar todas';
+                toggleIcon.className = 'icon rotated';
+            } else {
+                toggleIcon.textContent = '✅';
+                toggleLabel.textContent = 'Selecionar todas';
+                toggleIcon.className = 'icon';
+            }
+        }
+
+        function updateStatus() {
+            const senhas = getSenhas();
+            const total = senhas.length;
+            const selecionadas = selectedIndexes.size;
+            const naoSelecionadas = total - selecionadas;
+
+            totalSenhasEl.textContent = total;
+            totalSenhasEl.className = 'num' + (total === 0 ? ' zero' : '');
+            selecionadasNumEl.textContent = selecionadas;
+            selecionadasNumEl.className = 'num' + (selecionadas === 0 ? ' zero' : '');
+            naoSelecionadasNumEl.textContent = naoSelecionadas;
+            naoSelecionadasNumEl.className = 'num' + (naoSelecionadas === 0 ? ' zero' : '');
+        }
+
+        function toggleAll() {
+            const senhas = getSenhas();
+            const total = senhas.length;
+
+            if (total === 0) return;
+
+            const allSelected = selectedIndexes.size === total;
+
+            if (allSelected) {
+                selectedIndexes.clear();
+                showToast('⬜', 'Todas desmarcadas');
+            } else {
+                senhas.forEach((_, i) => selectedIndexes.add(i));
+                showToast('✅', 'Todas as senhas selecionadas');
+            }
+
+            updateCardStyles();
+            updateSelectInfo();
+            updateToggleButton();
+            updateStatus();
+        }
+
+        function copyPassword(password) {
+            navigator.clipboard.writeText(password).then(() => {
+                showToast('✅', 'Senha copiada!');
+            }).catch(() => {
+                showToast('❌', 'Erro ao copiar');
+            });
+        }
+
+        // ================================================================
+        // EXCLUIR SELECIONADAS
+        // ================================================================
+        async function deleteSelected() {
+            const senhas = getSenhas();
+            const total = senhas.length;
+
+            if (selectedIndexes.size === 0) {
+                showToast('⚠️', 'Nenhuma senha selecionada');
+                return;
+            }
+
+            const naoSelecionadas = total - selectedIndexes.size;
+            const selecionadas = selectedIndexes.size;
+
+            let message = `Tem certeza que deseja excluir as ${selecionadas} senha(s) selecionada(s)?`;
+
+            if (naoSelecionadas > 0) {
+                message += `\n\n⚠️ Há ${naoSelecionadas} senha(s) que NÃO foram selecionadas e permanecerão no histórico.`;
+                message += `\n\nDeseja continuar mesmo assim?`;
+            } else {
+                message += `\n\nTodas as senhas estão selecionadas. Deseja continuar?`;
+            }
+
+            const confirmed = await showConfirmModal(
+                '🗑️',
+                'Excluir selecionadas?',
+                message,
+                'Sim, excluir',
+                'danger'
+            );
+
+            if (!confirmed) return;
+
+            const sorted = Array.from(selectedIndexes).sort((a, b) => b - a);
+            sorted.forEach(i => senhas.splice(i, 1));
+            saveSenhas(senhas);
+            selectedIndexes.clear();
+            renderHistory();
+            showToast('🗑️', `${sorted.length} senha(s) excluída(s)`);
+        }
+
+        // ================================================================
+        // LIMPAR TUDO
+        // ================================================================
+        async function clearAll() {
+            const senhas = getSenhas();
+            if (senhas.length === 0) {
+                showToast('📭', 'Histórico já está vazio');
+                return;
+            }
+
+            const confirmed = await showConfirmModal(
+                '🧹',
+                'Limpar todo o histórico?',
+                `Tem certeza que deseja excluir TODAS as ${senhas.length} senhas do histórico? Esta ação não pode ser desfeita.`,
+                'Sim, limpar tudo',
+                'danger'
+            );
+
+            if (!confirmed) return;
+
+            localStorage.removeItem('passgen_history');
+            selectedIndexes.clear();
+            renderHistory();
+            showToast('🧹', 'Histórico limpo!');
+        }
+
+        // ================================================================
+        // EXPORTAR FUNÇÕES
+        // ================================================================
+        function getCharPool() {
+            const chkUppercase = document.getElementById('chkUppercase');
+            const chkLowercase = document.getElementById('chkLowercase');
+            const chkNumbers = document.getElementById('chkNumbers');
+            const chkSymbols = document.getElementById('chkSymbols');
+            const chkAmbiguous = document.getElementById('chkAmbiguous');
+
+            let sets = [];
+            if (chkUppercase && chkUppercase.checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+            if (chkLowercase && chkLowercase.checked) sets.push('abcdefghijklmnopqrstuvwxyz');
+            if (chkNumbers && chkNumbers.checked) sets.push('0123456789');
+            if (chkSymbols && chkSymbols.checked) sets.push('!@#$%^&*()-_=+[]{}|;:,.<>?/~`');
+
+            let pool = sets.join('');
+            if (chkAmbiguous && chkAmbiguous.checked) {
+                const AMBIGUOUS = ['O', '0', 'I', 'l', '1'];
+                AMBIGUOUS.forEach(char => {
+                    pool = pool.replaceAll(char, '');
+                });
+            }
+            return pool;
+        }
+
+        function calculateEntropy(password) {
+            const pool = getCharPool();
+            if (!pool || !password) return 0;
+            return Math.log2(Math.pow(pool.length, password.length));
+        }
+
+        function getStrengthData(entropy) {
+            if (entropy < 30) return { label: 'Muito Fraca', color: '#ef4444', emoji: '💀' };
+            if (entropy < 50) return { label: 'Fraca', color: '#f59e0b', emoji: '😕' };
+            if (entropy < 70) return { label: 'Média', color: '#fbbf24', emoji: '😐' };
+            if (entropy < 90) return { label: 'Forte', color: '#10b981', emoji: '💪' };
+            return { label: 'Muito Forte', color: '#06b6d4', emoji: '🛡️' };
+        }
+
+        // ================================================================
+        // EXPORTAR PDF - APENAS SELECIONADAS
+        // ================================================================
+        async function exportPDF() {
+            const senhas = getSenhas();
+
+            if (senhas.length === 0) {
+                showToast('📭', 'Nenhuma senha para exportar');
+                return;
+            }
+
+            let selected = [];
+            const naoSelecionadas = senhas.length - selectedIndexes.size;
+
+            // Verifica se há selecionadas
+            if (selectedIndexes.size === 0) {
+                showToast('⚠️', 'Selecione pelo menos uma senha para exportar');
+                return;
+            }
+
+            // Verifica se há não selecionadas
+            if (naoSelecionadas > 0) {
+                const message = `Você selecionou ${selectedIndexes.size} senha(s) para exportar.\n\n⚠️ Há ${naoSelecionadas} senha(s) que NÃO foram selecionadas e ficarão de fora.\n\nDeseja continuar mesmo assim?`;
+                const confirmed = await showConfirmModal(
+                    '📄',
+                    'Exportar apenas selecionadas?',
+                    message,
+                    'Sim, exportar selecionadas',
+                    'primary'
+                );
+                if (!confirmed) return;
+            }
+
+            selected = Array.from(selectedIndexes).map(i => senhas[i]);
+
+            if (selected.length === 0) {
+                showToast('⚠️', 'Selecione pelo menos uma senha');
+                return;
+            }
+
+            if (typeof window.jspdf === 'undefined') {
+                showToast('❌', 'Biblioteca PDF não carregada.');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            const pageWidth = 210;
+            const margin = 20;
+            const maxWidth = pageWidth - 2 * margin;
+            let y = 20;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.setTextColor(108, 99, 255);
+            doc.text('PASSGEN - SENHAS GERADAS', pageWidth / 2, y, { align: 'center' });
+            y += 10;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(30, 30, 50);
+            const dateStr = new Date().toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'medium' });
+            doc.text(`Gerado em: ${dateStr}`, margin, y);
+            y += 8;
+
+            doc.text(`Total de senhas: ${selected.length}`, margin, y);
+            y += 10;
+
+            doc.setDrawColor(108, 99, 255);
+            doc.setLineWidth(0.5);
+            doc.line(margin, y, pageWidth - margin, y);
+            y += 10;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(30, 30, 50);
+
+            selected.forEach((pass, i) => {
+                if (y > 270) {
+                    doc.addPage();
+                    y = 20;
+                }
+
+                const entropy = calculateEntropy(pass);
+                const strength = getStrengthData(entropy);
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(30, 30, 50);
+                const numStr = `[${i+1}]`;
+                doc.text(numStr, margin, y);
+
+                doc.setFont('courier', 'normal');
+                doc.setFontSize(11);
+                const passX = margin + doc.getTextWidth(numStr) + 4;
+                const passLines = doc.splitTextToSize(pass, maxWidth - doc.getTextWidth(numStr) - 4);
+                doc.text(passLines, passX, y);
+                y += (passLines.length * 6) + 4;
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9);
+                doc.setTextColor(100, 100, 130);
+                const metaText = `Comprimento: ${pass.length}  |  Entropia: ${entropy.toFixed(1)} bits  |  Força: ${strength.label}`;
+                const metaLines = doc.splitTextToSize(metaText, maxWidth - 10);
+                doc.text(metaLines, margin + 6, y);
+                y += (metaLines.length * 5) + 6;
+
+                if (i < selected.length - 1) {
+                    doc.setDrawColor(220, 220, 235);
+                    doc.setLineWidth(0.3);
+                    doc.line(margin + 5, y, pageWidth - margin - 5, y);
+                    y += 6;
+                }
+            });
+
+            if (y < 280) y = 280;
+            doc.setDrawColor(108, 99, 255);
+            doc.setLineWidth(0.5);
+            doc.line(margin, y, pageWidth - margin, y);
+            y += 6;
+
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(8);
+            doc.setTextColor(150, 150, 170);
+            doc.text('PassGen v2.0 - Todos os dados são locais', margin, y);
+            y += 5;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(108, 99, 255);
+            doc.text('Feito por Pablo Gonçalves Santos com DeepSeek', margin, y);
+
+            doc.save(`passgen_senhas_${new Date().toISOString().slice(0,10)}.pdf`);
+            showToast('📄', 'PDF exportado com sucesso!');
+        }
+
+        // ================================================================
+        // EXPORTAR TXT - APENAS SELECIONADAS
+        // ================================================================
+        async function exportTXT() {
+            const senhas = getSenhas();
+
+            if (senhas.length === 0) {
+                showToast('📭', 'Nenhuma senha para exportar');
+                return;
+            }
+
+            let selected = [];
+            const naoSelecionadas = senhas.length - selectedIndexes.size;
+
+            if (selectedIndexes.size === 0) {
+                showToast('⚠️', 'Selecione pelo menos uma senha para exportar');
+                return;
+            }
+
+            if (naoSelecionadas > 0) {
+                const message = `Você selecionou ${selectedIndexes.size} senha(s) para exportar.\n\n⚠️ Há ${naoSelecionadas} senha(s) que NÃO foram selecionadas e ficarão de fora.\n\nDeseja continuar mesmo assim?`;
+                const confirmed = await showConfirmModal(
+                    '📃',
+                    'Exportar apenas selecionadas?',
+                    message,
+                    'Sim, exportar selecionadas',
+                    'primary'
+                );
+                if (!confirmed) return;
+            }
+
+            selected = Array.from(selectedIndexes).map(i => senhas[i]);
+
+            if (selected.length === 0) {
+                showToast('⚠️', 'Selecione pelo menos uma senha');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = now.toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'medium' });
+
+            let text = '';
+            text += 'PASSGEN - SENHAS GERADAS\n';
+            text += '==================================================\n\n';
+            text += `Gerado em: ${dateStr}\n`;
+            text += `Total de senhas: ${selected.length}\n\n`;
+            text += 'SENHAS GERADAS:\n\n';
+
+            selected.forEach((pass, i) => {
+                const entropy = calculateEntropy(pass);
+                const strength = getStrengthData(entropy);
+                text += `[${i+1}] ${pass}\n`;
+                text += `   Comprimento: ${pass.length} caracteres  |  Entropia: ${entropy.toFixed(1)} bits  |  Força: ${strength.label}\n`;
+                text += `\n`;
+            });
+
+            text += '==================================================\n';
+            text += 'PassGen v2.0 - Todos os dados são locais\n';
+            text += 'Feito por Pablo Gonçalves Santos com DeepSeek\n';
+            text += '==================================================\n';
+
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `passgen_senhas_${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast('📃', 'TXT exportado com sucesso!');
+        }
+
+        // ================================================================
+        // EVENTOS
+        // ================================================================
+        document.getElementById('toggleSelectBtn').addEventListener('click', toggleAll);
+        document.getElementById('deleteSelectedBtn').addEventListener('click', deleteSelected);
+        document.getElementById('clearBtn').addEventListener('click', clearAll);
+        document.getElementById('exportPdfBtn').addEventListener('click', exportPDF);
+        document.getElementById('exportTxtBtn').addEventListener('click', exportTXT);
+        document.getElementById('verBtn').addEventListener('click', openModal);
+
+        document.getElementById('modalCopyAll').addEventListener('click', function() {
+            const history = getSenhas();
+            if (history.length === 0) return;
+            const text = history.join('\n');
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋', 'Todas as senhas copiadas!');
+            }).catch(() => {
+                showToast('❌', 'Erro ao copiar');
+            });
+        });
+
+        // ================================================================
+        // INICIALIZAÇÃO
+        // ================================================================
+        renderHistory();
+        window.copyPassword = copyPassword;
+        window.toggleSelect = toggleSelect;
+        window.copyPasswordModal = copyPasswordModal;
+
+        if (typeof window.jspdf === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            script.onload = () => console.log('jsPDF carregado.');
+            document.head.appendChild(script);
+        }
+    </script>
+
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+    </script>
+
+</body>
+</html>

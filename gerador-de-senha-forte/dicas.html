@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Dicas de Segurança</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f0f4ff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #f9fafb;
+            --bg-hover: #f5f3ff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-color: rgba(108, 99, 255, 0.08);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.08);
+            --accent: #6c63ff;
+            --accent-hover: #5a52d5;
+            --accent-light: #ede9fe;
+            --accent-gradient: linear-gradient(135deg, #6c63ff, #7c6bff, #5a52d5);
+            --glass: rgba(255, 255, 255, 0.85);
+            --gradient: linear-gradient(135deg, #6c63ff, #4a42b8);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #1e1e3a;
+            --bg-input: #2a2a4a;
+            --bg-hover: #2a2a4a;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b85;
+            --border-color: rgba(108, 99, 255, 0.15);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(108, 99, 255, 0.15);
+            --accent-light: #2a2a4a;
+            --glass: rgba(26, 26, 46, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 8px;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+            transition: background var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo .version {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-input);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 4px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition);
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.25);
+        }
+
+        .dropdown-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform var(--transition);
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: var(--bg-secondary);
+            min-width: 260px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px 10px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-input);
+        }
+
+        .dropdown-header span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all var(--transition);
+        }
+
+        .dropdown-close:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg-hover);
+            border-left-color: var(--accent);
+        }
+
+        .dropdown-content a.active {
+            background: var(--accent-light);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        .badge-link.primary {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+            margin-bottom: 24px;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .card strong {
+            color: var(--accent);
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 48px 40px;
+            color: white;
+            margin-bottom: 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '🛡️';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.08;
+        }
+
+        .hero-section .icon-big {
+            font-size: 64px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-section h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero-section .badge-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-section .badge-group .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== DICAS GRID ===== */
+        .dicas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .dica-card {
+            background: var(--bg-input);
+            border-radius: 14px;
+            padding: 22px 20px;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .dica-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .dica-card .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .dica-card .header .emoji {
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .dica-card .header h3 {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .dica-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .badge-dica {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-top: 10px;
+        }
+
+        .badge-dica.urgente {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-dica.importante {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-dica.recomendado {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        [data-theme="dark"] .badge-dica.urgente {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        [data-theme="dark"] .badge-dica.importante {
+            background: #78350f;
+            color: #fcd34d;
+        }
+
+        [data-theme="dark"] .badge-dica.recomendado {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        /* ===== CHECKLIST ===== */
+        .checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+
+        .checklist-item:hover {
+            border-color: var(--accent);
+        }
+
+        .checklist-item .icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .checklist-item.done {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .checklist-item.done .icon {
+            color: var(--success);
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-input);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .stat-box:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-box .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-box .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ================================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ================================================================ */
+
+        @media (max-width: 1024px) {
+            .dicas-grid {
+                grid-template-columns: 1fr;
+            }
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .topbar-right {
+                justify-content: center;
+            }
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+            .container {
+                padding: 16px;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .hero-section {
+                padding: 32px 24px;
+            }
+            .hero-section h1 {
+                font-size: 26px;
+            }
+            .hero-section::after {
+                font-size: 50px;
+                right: 16px;
+            }
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-section .icon-big {
+                font-size: 44px;
+            }
+            .hero-section h1 {
+                font-size: 22px;
+            }
+            .dica-card .header .emoji {
+                font-size: 24px;
+            }
+            .dica-card .header h3 {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html" class="active">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link primary">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero-section">
+            <span class="icon-big">💡</span>
+            <h1>Dicas de Segurança</h1>
+            <p>
+                Boas práticas para criar e gerenciar senhas seguras.
+                Proteja suas contas contra ataques e invasões.
+            </p>
+            <div class="badge-group">
+                <span class="badge">🛡️ Proteja-se</span>
+                <span class="badge">🔐 Senhas Fortes</span>
+                <span class="badge">🚀 Dicas Práticas</span>
+            </div>
+        </div>
+
+        <!-- ===== GUIA COMPLETO ===== -->
+        <div class="card">
+            <h2>🔑 Guia Completo de Senhas</h2>
+            <div class="dicas-grid">
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">📏</span>
+                        <h3>Comprimento é tudo</h3>
+                    </div>
+                    <p>Senhas com <strong>16 caracteres ou mais</strong> são exponencialmente mais difíceis de quebrar. Cada caractere adicionado aumenta drasticamente o tempo necessário para um ataque de força bruta.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🔣</span>
+                        <h3>Variedade de caracteres</h3>
+                    </div>
+                    <p>Use <strong>maiúsculas, minúsculas, números e símbolos</strong>. Quanto maior a variedade, maior a entropia e mais segura sua senha se torna.</p>
+                    <span class="badge-dica recomendado">RECOMENDADO</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🚫</span>
+                        <h3>Evite informações pessoais</h3>
+                    </div>
+                    <p>Nunca use <strong>nomes, datas de nascimento, CPF, telefones</strong> ou qualquer informação que possa ser facilmente descoberta sobre você.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🔄</span>
+                        <h3>Senhas únicas por serviço</h3>
+                    </div>
+                    <p>Cada serviço deve ter <strong>uma senha diferente</strong>. Se um site for comprometido, suas outras contas permanecem seguras.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">📱</span>
+                        <h3>Use um gerenciador de senhas</h3>
+                    </div>
+                    <p>Ferramentas como <strong>Bitwarden, 1Password ou Dashlane</strong> geram e armazenam senhas seguras com criptografia forte.</p>
+                    <span class="badge-dica recomendado">RECOMENDADO</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🛡️</span>
+                        <h3>Autenticação de dois fatores (2FA)</h3>
+                    </div>
+                    <p>Ative a <strong>2FA</strong> sempre que possível. Mesmo que sua senha seja descoberta, o segundo fator impede o acesso não autorizado.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">⏰</span>
+                        <h3>Troque senhas regularmente</h3>
+                    </div>
+                    <p>Altere suas senhas <strong>a cada 3-6 meses</strong>, especialmente em serviços importantes como e-mail, bancos e redes sociais.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">⚠️</span>
+                        <h3>Não compartilhe senhas</h3>
+                    </div>
+                    <p>Nunca compartilhe suas senhas por <strong>e-mail, mensagem ou telefone</strong>. Use ferramentas seguras como cofres compartilhados se necessário.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <div class="card">
+            <h2>📊 Números da Segurança</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number">∞</div>
+                    <div class="label">Combinações possíveis</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15</div>
+                    <div class="label">Minutos para quebrar senha fraca</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2.000</div>
+                    <div class="label">Anos para quebrar senha forte</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Proteção com 2FA + senha forte</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CHECKLIST ===== -->
+        <div class="card">
+            <h2>✅ Checklist de Segurança</h2>
+            <div class="checklist">
+                <div class="checklist-item done">
+                    <span class="icon">✅</span>
+                    Senha com 16+ caracteres
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Maiúsculas e minúsculas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Números e símbolos
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Senha única por serviço
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    2FA ativada
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Gerenciador de senhas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Troca regular de senhas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Verificação de vazamentos
+                </div>
+            </div>
+            <p style="margin-top:14px; font-size:13px; color:var(--text-muted);">
+                💡 <strong>Dica:</strong> Use o PassGen para criar senhas que atendam a todos os critérios acima!
+            </p>
+        </div>
+
+        <!-- ===== VAZAMENTOS ===== -->
+        <div class="card">
+            <h2>🔍 Como testar se sua senha foi vazada</h2>
+            <p>
+                Use serviços como <strong>Have I Been Pwned</strong> (haveibeenpwned.com)
+                para verificar se suas senhas ou e-mails foram expostos em vazamentos de dados.
+                Mantenha-se informado e troque senhas comprometidas imediatamente.
+            </p>
+            <div style="margin-top:16px; padding:18px 20px; background:var(--bg-input); border-radius:12px; border:1px solid var(--border-color);">
+                <span style="font-size:14px; color:var(--text-secondary);">
+                    🔐 <strong>Lembre-se:</strong> Sua segurança digital começa com uma boa senha.
+                    O PassGen está aqui para ajudar você a criar as melhores senhas possíveis!
+                </span>
+            </div>
+        </div>
+
+        <!-- ===== CRÉDITOS ===== -->
+        <div class="card">
+            <h2>💜 Dica Extra</h2>
+            <div style="text-align:center; padding:16px; background:var(--accent-light); border-radius:14px; border:1px solid var(--border-color);">
+                <p style="font-size:15px; margin:0; color:var(--text-primary);">
+                    🚀 <strong>Combine</strong> todas essas dicas com o <strong>PassGen</strong>
+                    e tenha senhas <strong>impossíveis de quebrar</strong>!
+                </p>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">
+                    Gerado por <strong style="color:var(--accent);">Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== TEMA =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function getTheme() {
+            return document.documentElement.getAttribute('data-theme') || 'light';
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeLabel.textContent = theme === 'dark' ? 'Claro' : 'Escuro';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = getTheme();
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) setTheme(savedTheme);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+
+        // ===== DROPDOWN =====
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+    </script>
+
+</body>
+</html>
